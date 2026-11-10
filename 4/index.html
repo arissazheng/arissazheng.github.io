@@ -283,7 +283,8 @@ mosaic = sum(weight_i * image_i) / sum(weight_i)
 <h1 class="part-header">Part B: Feature Matching for Autostitching</h1>
 
 <h2>B.1: Harris Corner Detection</h2>
-<p>Harris corner detection is a method to detect corners in an image by measuring the change in corner intensity on a grayscale version of the image. High intensity changes happen in areas where the image changes rapidly in 2 directions, whereas low intensity changes are represented by flat areas or straight edges. </p>
+<p>Harris corner detection is a method to detect corners in an image by measuring the change in corner intensity on a grayscale version of the image. High intensity changes happen in areas where the image changes rapidly in 2 directions, whereas low intensity changes are represented by flat areas or straight edges. Corners are defined as the local maxima of the corner strength map, and corners near the border of the image are excluded. In the example below, the Harris corner detection kept 3,000 top corners out of 30,000 corners detected, mostly located in high-texture areas such as the ceiling and student study areas.</p>
+<p>Adaptive Non-Maximal Suppression (ANMS) is a method for selecting top corner candidates from Harris corner detection by suppressing weak corners within a certain radius of a stronger corner in order to produce an evenly distributed set of corners. For auto-stitching photos, ANMS helps spread corners throughout each image, increasing the chances of finding corresponding corners between images.</p>
 <img src="./media/b1_doe8.png" alt="Harris Corner Detection">
 
 <h2>B.2: Feature Descriptor Extraction</h2>
