@@ -46,6 +46,24 @@
             min-width: 0;
             height: auto;
         }
+        .text-image {
+            display: flex;
+            gap: 24px;
+            align-items: flex-start;
+        }
+        .text-image .text-col {
+            flex: 1 1 0;
+            min-width: 0;
+        }
+        .text-image img.corr {
+            flex: 0 1 900px;
+            min-width: 0;
+        }
+        @media (max-width: 900px) {
+            .text-image {
+                flex-direction: column;
+            }
+        }
         .home-link {
             position: absolute;
             top: 12px;
@@ -83,6 +101,15 @@
         .corr-pair.mosaic-set > figure.narrow {
             width: 260px;
         }
+        .grid2 {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+            max-width: 1100px;
+        }
+        .grid2 img.corr {
+            width: 100%;
+        }
     </style>
 </head>
 <body>
@@ -92,38 +119,38 @@
     <h2>A.1: Shoot the Pictures</h2>
     <h3>Projective Transformations of Gateway</h3>
     <div class="row">
-        <img src="./media/gateway1.jpeg" alt="Gateway 1">
-        <img src="./media/gateway2.jpeg" alt="Gateway 2">
-        <img src="./media/gateway3.jpeg" alt="Gateway 3">
-        <img src="./media/gateway4.jpeg" alt="Gateway 4">
-        <img src="./media/gateway5.jpeg" alt="Gateway 5">
-        <img src="./media/gateway6.jpeg" alt="Gateway 6">
-        <img src="./media/gateway7.jpeg" alt="Gateway 7">
-        <img src="./media/gateway8.jpeg" alt="Gateway 8">
-        <img src="./media/gateway9.jpeg" alt="Gateway 9">
-        <img src="./media/gateway10.jpeg" alt="Gateway 10">
-        <img src="./media/gateway11.jpeg" alt="Gateway 11">
-        <img src="./media/gateway12.jpeg" alt="Gateway 12">
+        <img src="./media/thumbs/gateway1.jpeg" loading="lazy" alt="Gateway 1">
+        <img src="./media/thumbs/gateway2.jpeg" loading="lazy" alt="Gateway 2">
+        <img src="./media/thumbs/gateway3.jpeg" loading="lazy" alt="Gateway 3">
+        <img src="./media/thumbs/gateway4.jpeg" loading="lazy" alt="Gateway 4">
+        <img src="./media/thumbs/gateway5.jpeg" loading="lazy" alt="Gateway 5">
+        <img src="./media/thumbs/gateway6.jpeg" loading="lazy" alt="Gateway 6">
+        <img src="./media/thumbs/gateway7.jpeg" loading="lazy" alt="Gateway 7">
+        <img src="./media/thumbs/gateway8.jpeg" loading="lazy" alt="Gateway 8">
+        <img src="./media/thumbs/gateway9.jpeg" loading="lazy" alt="Gateway 9">
+        <img src="./media/thumbs/gateway10.jpeg" loading="lazy" alt="Gateway 10">
+        <img src="./media/thumbs/gateway11.jpeg" loading="lazy" alt="Gateway 11">
+        <img src="./media/thumbs/gateway12.jpeg" loading="lazy" alt="Gateway 12">
     </div>
 
     <h3>Projective Transformations of Doe Library</h3>
     <div class="row">
-        <img src="./media/doe1.jpeg" alt="Doe Library 1">
-        <img src="./media/doe2.jpeg" alt="Doe Library 2">
-        <img src="./media/doe3.jpeg" alt="Doe Library 3">
-        <img src="./media/doe4.jpeg" alt="Doe Library 4">
-        <img src="./media/doe5.jpeg" alt="Doe Library 5">
-        <img src="./media/doe6.jpeg" alt="Doe Library 6">
-        <img src="./media/doe7.jpeg" alt="Doe Library 7">
-        <img src="./media/doe8.jpeg" alt="Doe Library 8">
-        <img src="./media/doe9.jpeg" alt="Doe Library 9">
-        <img src="./media/doe10.jpeg" alt="Doe Library 10">
-        <img src="./media/doe11.jpeg" alt="Doe Library 11">
-        <img src="./media/doe12.jpeg" alt="Doe Library 12">
-        <img src="./media/doe13.jpeg" alt="Doe Library 13">
-        <img src="./media/doe14.jpeg" alt="Doe Library 14">
-        <img src="./media/doe15.jpeg" alt="Doe Library 15">
-        <img src="./media/doe16.jpeg" alt="Doe Library 16">
+        <img src="./media/thumbs/doe1.jpeg" loading="lazy" alt="Doe Library 1">
+        <img src="./media/thumbs/doe2.jpeg" loading="lazy" alt="Doe Library 2">
+        <img src="./media/thumbs/doe3.jpeg" loading="lazy" alt="Doe Library 3">
+        <img src="./media/thumbs/doe4.jpeg" loading="lazy" alt="Doe Library 4">
+        <img src="./media/thumbs/doe5.jpeg" loading="lazy" alt="Doe Library 5">
+        <img src="./media/thumbs/doe6.jpeg" loading="lazy" alt="Doe Library 6">
+        <img src="./media/thumbs/doe7.jpeg" loading="lazy" alt="Doe Library 7">
+        <img src="./media/thumbs/doe8.jpeg" loading="lazy" alt="Doe Library 8">
+        <img src="./media/thumbs/doe9.jpeg" loading="lazy" alt="Doe Library 9">
+        <img src="./media/thumbs/doe10.jpeg" loading="lazy" alt="Doe Library 10">
+        <img src="./media/thumbs/doe11.jpeg" loading="lazy" alt="Doe Library 11">
+        <img src="./media/thumbs/doe12.jpeg" loading="lazy" alt="Doe Library 12">
+        <img src="./media/thumbs/doe13.jpeg" loading="lazy" alt="Doe Library 13">
+        <img src="./media/thumbs/doe14.jpeg" loading="lazy" alt="Doe Library 14">
+        <img src="./media/thumbs/doe15.jpeg" loading="lazy" alt="Doe Library 15">
+        <img src="./media/thumbs/doe16.jpeg" loading="lazy" alt="Doe Library 16">
     </div>
 
     <h2>A.2: Recover Homographies</h2>
@@ -140,7 +167,8 @@
     </p>
     
     <h3>Middle of Doe Library</h3>
-    <img class="corr" src="./media/doe7_doe8_corr.png" alt="doe7 to doe8 correspondences">
+    <div class="text-image">
+    <div class="text-col">
     <p> The blue dots are the manually clicked points, and the red x's are the other image's points mapped through the homography matrix.
       </p>
     
@@ -160,6 +188,9 @@
      [ 0.000317   0.000031     1    ]]
     </pre>
     <p>Mean reprojection error: 2.1 px.</p>
+    </div>
+    <img class="corr" src="./media/doe7_doe8_corr.png" alt="doe7 to doe8 correspondences">
+    </div>
     
     <h3>Other pairs</h3>
     <div class="corr-pair">
@@ -283,20 +314,40 @@ mosaic = sum(weight_i * image_i) / sum(weight_i)
 <h1 class="part-header">Part B: Feature Matching for Autostitching</h1>
 
 <h2>B.1: Harris Corner Detection</h2>
+<div class="text-image">
+<div class="text-col">
 <h3>Harris Interest Point Detector</h3>
-<p>Harris corner detection is a method to detect corners in an image by measuring the change in corner intensity on a grayscale version of the image. High intensity changes happen in areas where the image changes rapidly in 2 directions, whereas low intensity changes are represented by flat areas or straight edges. Corners are defined as the local maxima of the corner strength map, and corners near the border of the image are excluded. In the example below, the Harris corner detection kept 3,000 top corners out of 30,000 corners detected, mostly located in high-texture areas such as the ceiling and student study areas.</p>
+<p>Harris corner detection is a method to detect corners in an image by measuring the change in corner intensity on a grayscale version of the image. High intensity changes happen in areas where the image changes rapidly in 2 directions, whereas low intensity changes are represented by flat areas or straight edges. Corners are defined as the local maxima of the corner strength map, and corners near the border of the image are excluded. In the example to the right, the Harris corner detection kept 3,000 top corners out of 30,000 corners detected, mostly located in high-texture areas such as the ceiling and student study areas.</p>
 <h3>Adaptive Non-Maximal Suppression (ANMS)</h3>
 <p>Adaptive Non-Maximal Suppression (ANMS) is a method for selecting top corner candidates from Harris corner detection by suppressing weak corners within a certain radius of a stronger corner in order to produce an evenly distributed set of corners. For auto-stitching photos, ANMS helps spread corners throughout each image, increasing the chances of finding corresponding corners between images.</p>
-<img src="./media/b1_doe8.png" alt="Harris Corner Detection">
+</div>
+<img class="corr" src="./media/b1_doe8.png" alt="Harris Corner Detection">
+</div>
 
 <h2>B.2: Feature Descriptor Extraction</h2>
+<div class="text-image">
+<div class="text-col">
 <p>Feature descriptors are used to define the area of interest (around a corner) in an image. For every corner detected and chosen by ANMS, we take a 40x40 window around the corner, turn it into grayscale, blur it, and then average the values in 8x8 patches to get a 64-dimensional descriptor. This descriptor is used to match corners between images. By normalizing the descriptorto ignore brightness and contrast differences, we can more easily match corners with exposure differences. Furthermore, since Harris corners from different photos are detected in different locations, sampling with blurring makes the descriptor less sensitive to small shifts.</p>
-<img src="./media/b2_doe8.png" alt="Feature Descriptor Extraction">
+</div>
+<img class="corr" src="./media/b2_doe8.png" alt="Feature Descriptor Extraction">
+</div>
 
 <h2>B.3: Feature Matching</h2>
-<p>Feature matching is the process of finding corresponding corners between two images by comparing their feature descriptors. By using nearest neighbor matching, we can identify corresponding corners by taking the squared distance between a descriptor in one image and every descriptor in the other image. Since nearest neighbor matching is sensitive to noise, we use Lowe's ratio test where a match is only kept if ratio between the first and second nearest neighbors is less than 0.5, with good matches having smaller ratios. Repetitive patterns like the ceiling tiles have higher ratios, closer to 1. In the below example, the ratio test recovered 196 matches between two images of Doe Library, roughly parallel between detailed areas like the ceiling and student study areas. Some incorrect matches resulted from people moving between frames and the repetitive ceiling tiles.  </p>
-<img src="./media/b3_doe7_doe8.png" alt="Feature Matching">
+<div class="text-image">
+<div class="text-col">
+<p>Feature matching is the process of finding corresponding corners between two images by comparing their feature descriptors. By using nearest neighbor matching, we can identify corresponding corners by taking the squared distance between a descriptor in one image and every descriptor in the other image. Since nearest neighbor matching is sensitive to noise, we use Lowe's ratio test where a match is only kept if ratio between the first and second nearest neighbors is less than 0.5, with good matches having smaller ratios. Repetitive patterns like the ceiling tiles have higher ratios, closer to 1. In the example to the right, the ratio test recovered 196 matches between two images of Doe Library, roughly parallel between detailed areas like the ceiling and student study areas. Some incorrect matches resulted from people moving between frames and the repetitive ceiling tiles.  </p>
+</div>
+<img class="corr" src="./media/b3_doe7_doe8.png" alt="Feature Matching">
+</div>
 
 <h2>B.4: RANSAC for Robust Homography</h2>
+<p>RANSAC is a process for finding the best homography between two images by picking 4 random points and deriving a homography from them. Then, it checks how many matches are inliers, meaning they are within a 2 px threshold of the predicted point. This process is repeated for a set number of iterations (2000), and the homography with the most inliers is kept. </p>
+<p>Below are the results of the RANSAC process for multiple images and side by side comparisons of manual vs. automatic stitching.</p>
+<div class="grid2">
+    <img class="corr" src="./media/b4_inliers_doe7_doe8.png" alt="RANSAC Doe Library">
+    <img class="corr" src="./media/manual_vs_auto_doe8.png" alt="Doe Library Center View Manual vs Automatic Stitching">
+    <img class="corr" src="./media/manual_vs_auto_gateway7.png" alt="Gateway Manual vs Automatic Stitching">
+    <img class="corr" src="./media/manual_vs_auto_doe13.png" alt="Doe Library Right SideManual vs Automatic Stitching">
+</div>
 </body>
 </html>
