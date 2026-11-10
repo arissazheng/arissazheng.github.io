@@ -288,6 +288,8 @@ mosaic = sum(weight_i * image_i) / sum(weight_i)
 <img src="./media/b1_doe8.png" alt="Harris Corner Detection">
 
 <h2>B.2: Feature Descriptor Extraction</h2>
+<p>Feature descriptors are used to define the area of interest (around a corner) in an image. For every corner detected and chosen by ANMS, we take a 40x40 window around the corner, turn it into grayscale, blur it, and then average the values in 8x8 patches to get a 64-dimensional descriptor. This descriptor is used to match corners between images. By normalizing the descriptorto ignore brightness and contrast differences, we can more easily match corners with exposure differences. Furthermore, since Harris corners from different photos are detected in different locations, sampling with blurring makes the descriptor less sensitive to small shifts.</p>
+<img src="./media/b2_doe8.png" alt="Feature Descriptor Extraction">
 
 <h2>B.3: Feature Matching</h2>
 
