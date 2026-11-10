@@ -283,7 +283,9 @@ mosaic = sum(weight_i * image_i) / sum(weight_i)
 <h1 class="part-header">Part B: Feature Matching for Autostitching</h1>
 
 <h2>B.1: Harris Corner Detection</h2>
+<h3>Harris Interest Point Detector</h3>
 <p>Harris corner detection is a method to detect corners in an image by measuring the change in corner intensity on a grayscale version of the image. High intensity changes happen in areas where the image changes rapidly in 2 directions, whereas low intensity changes are represented by flat areas or straight edges. Corners are defined as the local maxima of the corner strength map, and corners near the border of the image are excluded. In the example below, the Harris corner detection kept 3,000 top corners out of 30,000 corners detected, mostly located in high-texture areas such as the ceiling and student study areas.</p>
+<h3>Adaptive Non-Maximal Suppression (ANMS)</h3>
 <p>Adaptive Non-Maximal Suppression (ANMS) is a method for selecting top corner candidates from Harris corner detection by suppressing weak corners within a certain radius of a stronger corner in order to produce an evenly distributed set of corners. For auto-stitching photos, ANMS helps spread corners throughout each image, increasing the chances of finding corresponding corners between images.</p>
 <img src="./media/b1_doe8.png" alt="Harris Corner Detection">
 
@@ -292,6 +294,8 @@ mosaic = sum(weight_i * image_i) / sum(weight_i)
 <img src="./media/b2_doe8.png" alt="Feature Descriptor Extraction">
 
 <h2>B.3: Feature Matching</h2>
+<p>Feature matching is the process of finding corresponding corners between two images by comparing their feature descriptors. By using nearest neighbor matching, we can identify corresponding corners by taking the squared distance between a descriptor in one image and every descriptor in the other image. Since nearest neighbor matching is sensitive to noise, we use Lowe's ratio test where a match is only kept if ratio between the first and second nearest neighbors is less than 0.5, with good matches having smaller ratios. Repetitive patterns like the ceiling tiles have higher ratios, closer to 1. In the below example, the ratio test recovered 196 matches between two images of Doe Library, roughly parallel between detailed areas like the ceiling and student study areas. Some incorrect matches resulted from people moving between frames and the repetitive ceiling tiles.  </p>
+<img src="./media/b3_doe7_doe8.png" alt="Feature Matching">
 
 <h2>B.4: RANSAC for Robust Homography</h2>
 </body>
