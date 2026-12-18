@@ -1,134 +1,39 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <!-- <title>Project 2</title> -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Project 3</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cedarville+Cursive&family=Josefin+Sans:ital,wght@0,100..700;1,100..700&display=swap" rel="stylesheet">
     <style>
+        :root {
+            --text-width: 760px;
+            --wide-width: 1120px;
+        }
+        * {
+            box-sizing: border-box;
+        }
         body {
-            font-family: 'Cedarville Cursive', cursive;
+            font-family: 'Josefin Sans', sans-serif;
             margin: 20px;
             background-image: url('/home-media/paper-texture.jpg');
             background-repeat: repeat;
         }
         h1 {
+            font-family: 'Cedarville Cursive', cursive;
             text-align: center;
-            font-size: 4rem;
-            margin-bottom: 0.1rem;
+            font-size: clamp(2.2rem, 4.5vw, 4rem);
+            line-height: 1.3;
+            margin: 2.5rem 0 0;
         }
         h1.part-header {
-            font-size: 3rem;
+            font-size: clamp(2rem, 3.4vw, 3rem);
+            margin-top: 1.5rem;
         }
-        h2,
-        h3,
-        figcaption,
-        p,
-        a {
-            font-family: 'Josefin Sans', sans-serif;
-        }
-        pre {
-            background: rgba(0, 0, 0, 0.06);
-            border-radius: 6px;
-            padding: 0.8rem 1rem;
-            overflow-x: auto;
-        }
-        pre code {
-            font-family: Menlo, Consolas, monospace;
-            font-size: 0.95rem;
-        }
-        img {
-            display: block;
-            max-width: 100%;
-            margin-bottom: 1rem;
-        }
-        .stack img {
-            margin-bottom: 0;
-        }
-        .stack.small img {
-            max-width: min(100%, 500px);
-        }
-        /* sized so each panel roughly matches the 1.2 / 1.3 panels */
-        .stack.velocity img {
-            max-width: min(100%, 1000px);
-        }
-        .velocity-original img {
-            max-width: min(100%, 260px);
-        }
-        /* scaled to about the same panel size as parts 1.2 - 1.4 */
-        img.img-md {
-            max-width: min(100%, 770px);
-        }
-        img.img-lg {
-            max-width: min(100%, 1030px);
-        }
-        figure {
-            margin-left: 0;
-            margin-right: 0;
-        }
-        figure img {
-            margin-bottom: 0.4rem;
-        }
-        .side-by-side {
-            display: flex;
-            gap: 1rem;
-            align-items: flex-start;
-        }
-        .side-by-side > section {
-            flex: 1;
-            min-width: 0;
-        }
-        .denoise-pair {
-            gap: 5rem;
-            max-width: 1340px;
-        }
-        /* column widths match the image aspect ratios so both sides render at the same height */
-        .denoise-pair > section:first-child {
-            flex: 793 1 0;
-        }
-        .denoise-pair > section:last-child {
-            flex: 1193 1 0;
-        }
-        .denoise-pair .stack.small img {
-            width: 100%;
-            max-width: 100%;
-        }
-        .velocity-row {
-            gap: 2.5rem;
-        }
-        .side-by-side.velocity-row > figure {
-            flex: 0 0 260px;
-        }
-        .velocity-row > .stack {
-            flex: 0 1 1000px;
-            min-width: 0;
-        }
-        .grid-2 {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 1rem;
-        }
-        .grid-2 figure {
-            margin-top: 0;
-        }
-        .side-by-side figure {
-            flex: 1;
-            min-width: 0;
-            margin-top: 0;
-        }
-        .side-by-side.compact {
-            gap: 2.5rem;
-        }
-        .side-by-side.compact figure {
-            flex: 0 1 auto;
-        }
-        @media (max-width: 600px) {
-            .side-by-side {
-                flex-direction: column;
-            }
-            .grid-2 {
-                grid-template-columns: 1fr;
-            }
+        main > .part-header ~ .part-header {
+            margin-top: 6rem;
         }
         .home-link {
             position: absolute;
@@ -136,9 +41,215 @@
             left: 12px;
         }
         .home-link img {
+            display: block;
             width: 160px;
             height: auto;
+        }
+
+        /* Text sits in a narrow centered column, figures and tables in a wider one */
+        main {
+            max-width: var(--wide-width);
+            margin: 0 auto 5rem;
+        }
+        main > h2,
+        main > h3,
+        main > h4,
+        main > p,
+        main > pre {
+            max-width: var(--text-width);
+            margin-left: auto;
+            margin-right: auto;
+        }
+        h2 {
+            font-size: 1.9rem;
+            line-height: 1.35;
+            margin-top: 4.5rem;
+            margin-bottom: 1rem;
+        }
+        h3 {
+            font-size: 1.5rem;
+            line-height: 1.35;
+            margin-top: 3.5rem;
+            margin-bottom: 1rem;
+        }
+        .part-header + h2 {
+            margin-top: 2rem;
+        }
+        h2 + h3 {
+            margin-top: 1.5rem;
+        }
+        h4 {
+            font-size: 1.15rem;
+            margin-top: 2.25rem;
+            margin-bottom: 0.9rem;
+        }
+        p {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            margin-top: 1.5rem;
+            margin-bottom: 1.2rem;
+        }
+        p code {
+            overflow-wrap: anywhere;
+        }
+        code {
+            font-family: ui-monospace, Menlo, Consolas, monospace;
+            font-size: 0.85em;
+        }
+        pre {
+            font-size: 0.95rem;
+            line-height: 1.45;
+            background: rgba(0, 0, 0, 0.05);
+            border-radius: 6px;
+            padding: 0.8rem 1rem;
+            overflow-x: auto;
+        }
+
+        figure {
             margin: 0;
+            min-width: 0;
+        }
+        figure img {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+        figcaption {
+            font-size: 0.95rem;
+            line-height: 1.4;
+            margin-top: 0.5rem;
+        }
+
+        /* single images, shown no larger than their own size */
+        .strip {
+            margin: 1.5rem auto;
+            overflow-x: auto;
+        }
+        .strip img {
+            display: block;
+            max-width: 100%;
+            height: auto;
+            margin: 0 auto;
+        }
+        .strip.medium {
+            max-width: var(--text-width);
+        }
+
+        .stack {
+            display: grid;
+            gap: 12px;
+        }
+        .stack img {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+        .side-by-side {
+            display: grid;
+            grid-auto-flow: column;
+            grid-auto-columns: minmax(0, 1fr);
+            gap: 20px;
+            align-items: start;
+            margin: 1.5rem auto;
+        }
+        .side-by-side.compact {
+            max-width: var(--text-width);
+        }
+        /* the "far" images are tiny on purpose, so keep their real size */
+        .compact img {
+            width: auto;
+            max-width: 100%;
+        }
+        .compact figcaption + img {
+            margin-top: 1.25rem;
+        }
+
+        /* column widths match the image shapes, and shared rows line both sides up */
+        .denoise-pair {
+            grid-auto-flow: row;
+            grid-template-columns: minmax(0, 793fr) minmax(0, 1193fr);
+            grid-template-rows: auto auto auto;
+            column-gap: 40px;
+            row-gap: 0;
+            align-items: stretch;
+            margin-top: 3.5rem;
+        }
+        .denoise-pair > section {
+            display: grid;
+            grid-row: span 3;
+            grid-template-rows: subgrid;
+            align-content: start;
+        }
+        .denoise-pair h3,
+        .denoise-pair p {
+            margin-top: 0;
+        }
+        .velocity-row {
+            grid-auto-flow: row;
+            grid-template-columns: 215px minmax(0, 1fr);
+        }
+
+        /* two per line, with an odd last figure centered */
+        .grid-2 {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 24px 20px;
+            margin: 1.5rem auto;
+        }
+        .grid-2 figure {
+            flex: 0 0 calc((100% - 20px) / 2);
+        }
+
+        @media (max-width: 1200px) {
+            .home-link {
+                position: static;
+                display: inline-block;
+            }
+            h1 {
+                margin-top: 0;
+            }
+        }
+        @media (max-width: 700px) {
+            h2 {
+                font-size: 1.6rem;
+                margin-top: 3rem;
+            }
+            h3 {
+                font-size: 1.3rem;
+                margin-top: 2.5rem;
+            }
+            .home-link img {
+                width: 110px;
+            }
+            .side-by-side,
+            .denoise-pair {
+                display: block;
+            }
+            .side-by-side > * + * {
+                margin-top: 1.5rem;
+            }
+            .denoise-pair > section {
+                display: block;
+            }
+            .denoise-pair > section + section {
+                margin-top: 2.5rem;
+            }
+            .velocity-original {
+                max-width: 215px;
+            }
+            .grid-2 figure {
+                flex-basis: 100%;
+            }
+            /* many-panel strips are unreadable when squeezed, so let them scroll */
+            .velocity {
+                overflow-x: auto;
+            }
+            .strip.panels img,
+            .velocity img {
+                width: 700px;
+                max-width: none;
+            }
         }
     </style>
 </head>
@@ -146,17 +257,20 @@
     <a class="home-link" href="../index.html"><img src="../home-media/az-initials.gif" alt="Back to home"></a>
     
     <h1>Project 3: Fun with Flow Models</h1>
+    <main>
     <h1 class="part-header">Part A</h1>
     <h2>Part 1: Visualizing Training and Sampling</h2>
     <h3>Part 1.1 Constructing Noisy Training Inputs</h3>
     <p>Constructing a noisy training input by interpolating between a clean image and Gaussian noise. Below is a clean image along with added noise at t=0.25, t=0.5, and t=0.75</p>
-    <img src="media/part-1-1.png" alt="Noisy Training Inputs">
+    <div class="strip panels">
+        <img src="media/part-1-1.png" alt="Noisy Training Inputs">
+    </div>
 
     <div class="side-by-side denoise-pair">
         <section>
             <h3>Part 1.2 Classical Denoising</h3>
             <p>Side by side comparison of the noisy input images from above and Gaussian-denoised images at blur sigma = 8.0, 4.0, and 2.0.</p>
-            <div class="stack small">
+            <div class="stack">
                 <img src="media/part1-2-sigma-8.png" alt="Gaussian denoising at sigma 8">
                 <img src="media/part1-2-sigma-4.png" alt="Gaussian denoising at sigma 4">
                 <img src="media/part1-2-sigma-2.png" alt="Gaussian denoising at sigma 2">
@@ -165,7 +279,7 @@
         <section>
             <h3>Part 1.3 One-Step Denoising</h3>
             <p>Side by side comparison of the original image, the noisy input, and the one-step denoised image using a pretrained flow model.</p>
-            <div class="stack small">
+            <div class="stack">
                 <img src="media/part1-3-1.png" alt="Denoising with flow model from t = 0.25">
                 <img src="media/part1-3-2.png" alt="Denoising with flow model from t = 0.5">
                 <img src="media/part1-3-3.png" alt="Denoising with flow model from t = 0.75">
@@ -189,19 +303,25 @@
 
     <h3>Part 1.5 Iterative Denoising with Euler Sampling</h3>
     <p>Using Euler sampling, we can iteratively denoise the image by sampling from the model's predicted update at each step. Below is the denoised image along with side-by-side comparisons with the original image, the Gaussian-denoised image, and the one-step denoised image.</p>
-    <div class="stack">
-        <img class="img-md" src="media/part1-5-euler.png" alt="Euler sampling from t = 0.50 to t = 1.00">
-        <img class="img-lg" src="media/part1-5comparison.png" alt="Original, blur, one-step denoising, and Euler sampling">
+    <div class="strip medium">
+        <img src="media/part1-5-euler.png" alt="Euler sampling from t = 0.50 to t = 1.00">
+    </div>
+    <div class="strip panels">
+        <img src="media/part1-5comparison.png" alt="Original, blur, one-step denoising, and Euler sampling">
     </div>
 
     <h3>Part 1.6 Generating Images from Noise</h3>
     <p>Starting from five independent Gaussian noise images, 50 Euler steps with the prompt "a high quality photo" and no guidance produces images with realistic colors and textures for portraits with vague and incoherent subjects.</p>
-    <img class="img-lg" src="media/part1-6.png" alt="Generated images from noise">
+    <div class="strip panels">
+        <img src="media/part1-6.png" alt="Generated images from noise">
+    </div>
 
     <h2>Part 2: Conditional Generation and Guidance</h2>
     <h3>Part 2.1 Classifier-Free Guidance</h3>
     <p>Using classifier-free guidance, we can generate images with better prompt alignment and image quality.</p>
-    <img class="img-lg" src="media/part2.png" alt="Classifier-Free Guidance">
+    <div class="strip panels">
+        <img src="media/part2.png" alt="Classifier-Free Guidance">
+    </div>
 
     <h2>Part 3: Creative Applications</h2>
 
@@ -297,7 +417,9 @@ v   = lowpass(v_1) + highpass(v_2)</code></pre>
 
     <h3>Part 1.2: Using the UNet to Train a Denoiser</h3>
     <p>Below are the results from training the UNet to denoise images of digits with a noise level of sigma = [0.0, 0.2, 0.4, 0.5, 0.6, 0.8, 1.0].</p>
-    <img src = "media/noising-process.png" alt = "Noising process, sigma = [0.0, 0.2, 0.4, 0.5, 0.6, 0.8, 1.0]">
+    <div class="strip panels">
+        <img src = "media/noising-process.png" alt = "Noising process, sigma = [0.0, 0.2, 0.4, 0.5, 0.6, 0.8, 1.0]">
+    </div>
 
     <h3>Part 1.2.1: Training</h3>
     <p>A UNet is a CNN for image-to-image tasks like denoising or generation. Below, we aim to clean up noisy images of digits with a UNET. A denoiser as a UNET learns to remove noise, and the trained model uses the mean squared error loss between the output and the original image to predict what the clean digit should look like. With each batch, new noise was added so that the model learns to clean up noise at level sigma = 0.5.</p>
@@ -309,7 +431,9 @@ v   = lowpass(v_1) + highpass(v_2)</code></pre>
             <img src = "media/b-1-2-1.png" alt = "Epoch 5: clean / noisy (sig=0.5) / denoised">
         </figure>
     </div>
-    <img src = "media/b-1-2-1-loss.png" alt = "Training loss">
+    <div class="strip">
+        <img src = "media/b-1-2-1-loss.png" alt = "Training loss">
+    </div>
 
     
     <h3>Part 1.2.2: Out-of-Distribution Testing</h3>
@@ -333,7 +457,9 @@ v   = lowpass(v_1) + highpass(v_2)</code></pre>
             <img src = "media/b-1-2-3-epoch5.png" alt = "Epoch 5: pure noise input / output">
         </figure>
     </div>
-    <img src = "media/b-1-2-3-purenoise.png" alt = "Loss plot (optimizer step vs. mean squared error)">
+    <div class="strip">
+        <img src = "media/b-1-2-3-purenoise.png" alt = "Loss plot (optimizer step vs. mean squared error)">
+    </div>
 
     <h2>Part 2: Flow Matching</h2>
     <h3>Part 2.1: Implementing a Time-conditioned UNet</h3>
@@ -341,7 +467,9 @@ v   = lowpass(v_1) + highpass(v_2)</code></pre>
     
     <h3>Part 2.2: Training the Time-conditioned UNet</h3>
     <p>To train the time-conditioned UNet, we train the denoiser to predict the flow at time t with a random noise image from the training set. We use the MNIST dataset with batch size = 64, hidden dimension D = 64, and learning rate = 1e-2. Below is the loss plot for the time-conditioned UNET.</p>
-    <img src = "media/b-2-2.png" alt = "Loss plot (optimizer step. vs mean squared error)">
+    <div class="strip">
+        <img src = "media/b-2-2.png" alt = "Loss plot (optimizer step. vs mean squared error)">
+    </div>
 
     <h3>Part 2.3: Sampling from the Time-conditioned UNet</h3>
     <p>Below are the results from sampling the time-conditioned UNet across 10 epochs.</p>
@@ -373,7 +501,7 @@ v   = lowpass(v_1) + highpass(v_2)</code></pre>
 
     <h3>Part 2.6: Sampling from the Class-conditioned UNet</h3>
     <p>Below are the results from sampling the class-conditioned UNet across 10 epochs with a learning rate starting at 1e-2 and decaying as well as a constant learning rate of 1e-3. To make up for removing the scheduler, we used the constant 1e-3 learning rate since it's the scheduler's final value.</p>
-    <div class="side-by-side">
+    <div class="grid-2">
         <figure>
             <img src = "media/2-6-1.png" alt = "Class-conditioned UNET, epoch 1">
         </figure>
@@ -388,5 +516,6 @@ v   = lowpass(v_1) + highpass(v_2)</code></pre>
         </figure>
     </div>
 
+    </main>
 </body>
-    
+</html>
