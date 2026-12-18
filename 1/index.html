@@ -1,174 +1,39 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Project 1</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cedarville+Cursive&family=Josefin+Sans:ital,wght@0,100..700;1,100..700&display=swap" rel="stylesheet">
     <style>
+        :root {
+            --text-width: 760px;
+            --wide-width: 1120px;
+        }
+        * {
+            box-sizing: border-box;
+        }
         body {
-            font-family: 'Cedarville Cursive', cursive;
+            font-family: 'Josefin Sans', sans-serif;
             margin: 20px;
             background-image: url('/home-media/paper-texture.jpg');
             background-repeat: repeat;
         }
-        h1 {
-            text-align: center;
-            font-size: 4rem;
-            margin-bottom: 0.1rem;
-        }
-        figcaption,
-        a,
-        h2,
-        h3 {
-            font-family: 'Josefin Sans', sans-serif;
-        }
+        h1,
         .subtitle {
             font-family: 'Cedarville Cursive', cursive;
             text-align: center;
-            font-size: 2.5rem;
         }
-        img {
-            max-width: 400px;
+        h1 {
+            font-size: clamp(2.2rem, 4.5vw, 4rem);
+            line-height: 1.3;
+            margin: 2.5rem 0 0;
         }
-        .row {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 20px;
-            max-width: 800px;
-        }
-        figure {
-            margin-left: 0;
-            margin-right: 0;
-        }
-        .row figure {
-            margin: 0;
-            flex: 1;
-        }
-        .row img {
-            width: 100%;
-        }
-        table {
-            border-collapse: collapse;
-            margin: 1rem 0;
-            font-family: 'Josefin Sans', sans-serif;
-        }
-        th, td {
-            border: 1px solid #8a7f6d;
-            padding: 6px 14px;
-            text-align: left;
-        }
-        th[colspan] {
-            text-align: center;
-        }
-        caption {
-            caption-side: bottom;
-            font-family: 'Josefin Sans', sans-serif;
-            text-align: left;
-            font-style: italic;
-            padding-top: 0.5rem;
-        }
-        .diverge td {
-            background: rgba(180, 60, 40, 0.08);
-        }
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-            gap: 20px;
-            max-width: 1400px;
-        }
-        .grid figure {
-            margin: 0;
-        }
-        .grid img {
-            width: 100%;
-            max-width: none;
-        }
-        .prose p {
-            font-family: 'Josefin Sans', sans-serif;
-            max-width: 1700px;
-            line-height: 1.7;
-            text-indent: 2em;
-            margin: 0 0 1.2rem 0;
-        }
-        .prose code {
-            font-family: ui-monospace, Menlo, Consolas, monospace;
-            font-size: 0.9em;
-            background: rgba(0, 0, 0, 0.05);
-            padding: 1px 4px;
-            border-radius: 3px;
-        }
-        .pairs {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(520px, 1fr));
-            gap: 24px 32px;
-            max-width: 1200px;
-        }
-        .pair {
-            display: flex;
-            gap: 16px;
-            align-items: flex-start;
-            flex-wrap: nowrap;
-        }
-        .pair figure {
-            margin: 0;
-            min-width: 0;
-        }
-        .pair img {
-            max-width: none;
-            height: 240px;
-            width: auto;
-        }
-        .pair figcaption {
-            font-size: 0.85rem;
-        }
-        .table-row {
-            display: flex;
-            gap: 40px;
-            align-items: flex-start;
-            flex-wrap: wrap;
-            margin-top: 2.5rem;
-        }
-        .table-stack {
-            display: flex;
-            flex-direction: column;
-            gap: 0.5rem;
-        }
-        .table-row table {
-            margin-top: 0;
-        }
-        .part1-row {
-            display: flex;
-            gap: 32px;
-            align-items: flex-start;
-            flex-wrap: wrap;
-            margin-bottom: 2rem;
-        }
-        .part1-col h3:first-child {
-            margin-top: 0;
-        }
-                .plate {
-            margin: 0;
-        }
-        .single {
-            margin: 0;
-            width: 260px;
-        }
-        .plate img {
-            max-width: none;
-            height: 420px;
-            width: auto;
-        }
-        .single img {
-            width: 100%;
-            max-width: none;
-        }
-        .part1-after {
-            flex: 1;
-            min-width: 340px;
-        }
-        .part1-after .row {
-            max-width: none;
+        .subtitle {
+            font-size: clamp(1.5rem, 2.8vw, 2.5rem);
+            margin: 0.5rem 0 0;
         }
         .home-link {
             position: absolute;
@@ -176,9 +41,224 @@
             left: 12px;
         }
         .home-link img {
+            display: block;
             width: 160px;
             height: auto;
+        }
+
+        /* Text sits in a narrow centered column, figures and tables in a wider one */
+        main {
+            max-width: var(--wide-width);
+            margin: 0 auto 5rem;
+        }
+        section {
+            margin-top: 4.5rem;
+        }
+        section > h2,
+        .prose {
+            max-width: var(--text-width);
+            margin-left: auto;
+            margin-right: auto;
+        }
+        section > h2 {
+            font-size: 1.6rem;
+            line-height: 1.35;
+            margin-top: 0;
+            margin-bottom: 1.5rem;
+        }
+        section > h3 {
+            text-align: center;
+            margin: 3rem 0 1.25rem;
+        }
+        h3 {
+            font-size: 1.25rem;
+            margin: 0 0 0.75rem;
+        }
+        .prose p {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            text-indent: 2em;
+            margin: 0 0 1.2rem;
+        }
+        .prose code {
+            font-family: ui-monospace, Menlo, Consolas, monospace;
+            font-size: 0.85em;
+            background: rgba(0, 0, 0, 0.05);
+            padding: 1px 4px;
+            border-radius: 3px;
+            overflow-wrap: anywhere;
+        }
+
+        figure {
             margin: 0;
+            min-width: 0;
+        }
+        figure img {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+        figcaption {
+            font-size: 0.95rem;
+            line-height: 1.4;
+            margin-top: 0.5rem;
+        }
+
+        /* Part 1: tall glass plate on the left, before and after stacked on the right */
+        .part1 {
+            display: grid;
+            grid-template-columns: 24% minmax(0, 1fr);
+            gap: 32px;
+            margin-top: 2.5rem;
+        }
+        .before {
+            display: grid;
+            grid-template-columns: 47% minmax(0, 1fr);
+            gap: 24px;
+            align-items: center;
+            margin-bottom: 1.75rem;
+        }
+        .before figcaption {
+            margin-top: 0;
+        }
+        /* cathedral_before.jpg is a saved plot, so hide its white margin */
+        .crop {
+            position: relative;
+            overflow: hidden;
+            aspect-ratio: 600 / 542;
+        }
+        .crop img {
+            position: absolute;
+            width: 133.33%;
+            max-width: none;
+            left: -18.33%;
+            top: -24.54%;
+        }
+        .three {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        /* Part 2: gallery, with the last partial row centered */
+        .gallery {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 24px 20px;
+        }
+        .gallery figure {
+            flex: 0 0 calc((100% - 60px) / 4);
+        }
+        /* scans differ in shape by a few pixels, so even them out */
+        .gallery img,
+        .three img {
+            aspect-ratio: 1.155;
+            object-fit: cover;
+        }
+
+        /* Part 3: plate and result share a height because widths follow their aspect ratios */
+        .pairs {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 32px;
+        }
+        .pair {
+            display: flex;
+            gap: 10px;
+        }
+        .pair figure {
+            flex: 1.155 1 0;
+        }
+        .pair figure:first-child {
+            flex-grow: 0.385;
+        }
+        .pair figcaption {
+            font-size: 0.85rem;
+        }
+
+        .tables {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: flex-start;
+            gap: 2rem 48px;
+            margin-top: 2.5rem;
+        }
+        .table-scroll {
+            max-width: 100%;
+            overflow-x: auto;
+        }
+        table {
+            border-collapse: collapse;
+        }
+        th, td {
+            border: 1px solid #8a7f6d;
+            padding: 6px 14px;
+            text-align: left;
+        }
+        td {
+            white-space: nowrap;
+        }
+        th[colspan] {
+            text-align: center;
+        }
+        caption {
+            caption-side: bottom;
+            text-align: left;
+            font-style: italic;
+            line-height: 1.4;
+            padding-top: 0.5rem;
+        }
+        .diverge td {
+            background: rgba(180, 60, 40, 0.08);
+        }
+
+        @media (max-width: 1200px) {
+            .home-link {
+                position: static;
+                display: inline-block;
+            }
+            h1 {
+                margin-top: 0;
+            }
+        }
+        @media (max-width: 900px) {
+            .gallery figure {
+                flex-basis: calc((100% - 20px) / 2);
+            }
+            .pairs {
+                grid-template-columns: minmax(0, 420px);
+                justify-content: center;
+            }
+        }
+        @media (max-width: 600px) {
+            section {
+                margin-top: 3rem;
+            }
+            section > h2 {
+                font-size: 1.35rem;
+            }
+            .home-link img {
+                width: 110px;
+            }
+            .plate img {
+                width: 200px;
+            }
+            .part1,
+            .before,
+            .three {
+                grid-template-columns: minmax(0, 1fr);
+            }
+            .before {
+                gap: 0.5rem;
+            }
+            th, td {
+                padding: 6px 8px;
+            }
+            table {
+                font-size: 0.9rem;
+            }
         }
     </style>
 </head>
@@ -186,6 +266,8 @@
     <a class="home-link" href="../index.html"><img src="../home-media/az-initials.gif" alt="Back to home"></a>
     <h1>Project 1: Images of the Russian Empire:</h1>
     <h2 class="subtitle">Colorizing the Prokudin-Gorskii photo collection</h2>
+    <main>
+    <section>
     <h2>Part 1: Results of a single-scale alignment (using NCC/L2 norm metrics) on the low resolution images (JPEG files)</h2>
     <div class="prose">
         <p>The Prokudin-Gorskii glass plate images represent a grayscale image, with top to bottom representing the B (blue), G (green), R (red) color channels. We separate each color channel by slicing the grayscale image into thirds. Since the camera used for these original photographs took three sequential exposures, the three color channels are misaligned with small errors like a frame or camera shifting. Thus we see something like the &ldquo;Before Alignment&rdquo; cathedral.jpg image below, where there&rsquo;s visible color fringing as well as mismatched color bands at the image borders. Since alignment is relative, we only need to hold one channel (i.e. B) fixed while searching for the displacement from the other two channels so that we can translate the G &amp; R channels to remove such offsets.</p>
@@ -196,25 +278,22 @@
 
         <p>A crop is applied to only return the middle 80% of rows and columns and remove the image edges to return a view of the photograph so that the NCC and L2 metrics don&rsquo;t measure the image edges. Since the border bands have extreme values (looks close to black), the exhaustive search would end up aligning the border, not the images since they would dominate the scoring.</p>
     </div>
-    <div class="part1-row">
-        <div class="part1-col">
+    <div class="part1">
+        <div>
             <h3>Grayscale Image</h3>
             <figure class="plate">
                 <img src="./media/cathedral_original.jpg" alt="cathedral.jpg, grayscale">
                 <figcaption>cathedral.jpg, grayscale</figcaption>
             </figure>
         </div>
-        <div class="part1-col">
+        <div>
             <h3>Before Alignment</h3>
-            <figure class="single">
-                <img src="./media/cathedral_before.jpg" alt="cathedral.jpg, channels stacked without alignment">
+            <figure class="before">
+                <div class="crop"><img src="./media/cathedral_before.jpg" alt="cathedral.jpg, channels stacked without alignment"></div>
                 <figcaption>cathedral.jpg lacked alignment with visible color fringing on the cathedral, clouds, and greenery and had mismatched bands at each of the image borders.</figcaption>
             </figure>
-        </div>
-
-        <div class="part1-col part1-after">
             <h3>After Alignment</h3>
-            <div class="row">
+            <div class="three">
                 <figure>
                     <img src="./media/cathedral_colorized.jpg" alt="cathedral.jpg colorized">
                     <figcaption>cathedral.jpg colorized</figcaption>
@@ -230,7 +309,8 @@
             </div>
         </div>
     </div>
-    </div>
+    <div class="tables">
+        <div class="table-scroll">
     <table>
         <caption>Displacement vectors from the single-scale search, as (dy, dx) in NumPy row/column order.</caption>
         <tr>
@@ -243,6 +323,11 @@
         <tr><td>monastery.jpg</td><td>(-3, 2)</td><td>(3, 2)</td><td>(-3, 2)</td><td>(3, 2)</td></tr>
         <tr><td>tobolsk.jpg</td><td>(3, 3)</td><td>(6, 3)</td><td>(3, 3)</td><td>(6, 3)</td></tr>
     </table>
+        </div>
+    </div>
+    </section>
+
+    <section>
     <h2>Part 2: Results of a multi-scale pyramid alignment (using NCC/L2 norm metrics computed on RGB pixel values) on all of our example images.</h2>
     <div class="prose">
         <p>For the multi-scale pyramid alignment, we represent the image at multiple scales, i.e. a factor of 2, for a faster search procedure from the coarsest to the largest image.</p>
@@ -254,9 +339,9 @@
         <p>After running each image on both the NCC and L2 metrics, we observe that 12/14 images gave the same (dy, dx) offset result, or within a pixel. However, for church.tif, using L2, there&rsquo;s a large dx gap of 267 pixels for red, whereas it&rsquo;s &minus;4 pixels when using NCC; NCC produces a better result here. Similarly for emir.tif, using NCC, there&rsquo;s a dx gap of &minus;205 pixels for red, whereas it&rsquo;s 57 pixels when using L2; L2 produces a better result here. However, emir.tif is the one image that is truly misaligned, whereas church.tif is aligned. Both metrics failed once on different images, so it&rsquo;s hard to say that one metric is better than the other.</p>
 
         <p>NCC is a good metric for when two channels are the same/similar image, uniformly brighter or dimmer. Subtracting the mean and dividing by the norm in NCC removes the brightness differences, leaving just the structure of the objects in the image. However, in the scenario of emir.tif, NCC can&rsquo;t fix how different materials respond to different colors. For example, the blue robe is super bright and needs the red channel to be brightened to match the blue channel, compared to the wall which needs the red channel to be dimmed. Since NCC doesn&rsquo;t account for these differences in brightness and tries to generally minimize error, the blue robe is still too dark, and the white wall is still too bright. Thus, even with the multi-scale pyramid alignment variation of search, it&rsquo;s still comparing two images that are both poorly aligned but will store one image as a &ldquo;better&rdquo;-scored alignment even if a channel is still off by ~200 pixels. This issue could be fixed if we tried to detect edges, which represent where a brightness changes, so it no longer matters whether a channel needs to be brightened or dimmed.</p>
-    <h3>Final Images After Multi-Scale Pyramid Alignment</h3>
     </div>
-        <div class="grid">
+    <h3>Final Images After Multi-Scale Pyramid Alignment</h3>
+    <div class="gallery">
         <figure>
             <img src="./media/cathedral_pyramid.jpg" alt="cathedral.jpg colorized">
             <figcaption>cathedral.jpg</figcaption>
@@ -314,7 +399,8 @@
             <figcaption>wharf.tif</figcaption>
         </figure>
     </div>
-        <div class="table-row">
+    <div class="tables">
+        <div class="table-scroll">
         <table>
             <caption>Displacement vectors from the multi-scale pyramid, as (dy, dx) in NumPy row/column order. The two metrics agree on 12 of 14 images.</caption>
             <tr>
@@ -339,8 +425,11 @@
             <tr><td>three_generations.tif</td><td>(53, 14)</td><td>(112, 11)</td><td>(53, 14)</td><td>(112, 11)</td><td></td></tr>
             <tr><td>wharf.tif</td><td>(15, -7)</td><td>(83, -16)</td><td>(15, -7)</td><td>(83, -16)</td><td></td></tr>
         </table>
+        </div>
+    </div>
 
-        <div class="table-stack">
+    <div class="tables">
+        <div class="table-scroll">
             <table>
                 <caption>Single-scale vs. multi-scale, on a full-size plate (3202 &times; 3634 per channel).</caption>
                 <tr>
@@ -369,7 +458,9 @@
                     <td>2.2 s (measured)</td>
                 </tr>
             </table>
+        </div>
 
+        <div class="table-scroll">
             <table>
                 <caption>Measured runtime, all 14 images, single-threaded.</caption>
                 <tr><th>All 14 images</th><td>26.8 s</td></tr>
@@ -378,13 +469,17 @@
             </table>
         </div>
     </div>
+    </section>
+
+    <section>
     <h2>Part 3: Results on Three Additional Images from the Prokudin-Gorskii Collection</h2>
     <div class="prose">
         <p>The three additional images we tested on from the Prokudin-Gorskii collection are &ldquo;Vitebsk. Ikonostas v Uspenskom sobori︠e︡&rdquo; (interior.jpg), &ldquo;Ėtrusskīi︠a︡ vazy v Ėrmitazhi︠e︡ v SPeterburgi︠e︡&rdquo; (statue.jpg), and &ldquo;[Man with camel loaded with packs]&rdquo; (camel.jpg).</p>
 
         <p>interior.jpg is further evidence of L2 failure despite image alignment: the L2 red offset is exactly &minus;15 for dy, which is the boundary of the search window. Therefore, the search was still continuing to improve when it hit a stopping point.</p>
-        <h3>Grayscale vs colorized on additional images</h3>
-        <div class="pairs">
+    </div>
+    <h3>Grayscale vs colorized on additional images</h3>
+    <div class="pairs">
         <div class="pair">
             <figure>
                 <img src="./media/camel_original.jpg" alt="camel.jpg glass plate scan, three stacked channels">
@@ -416,6 +511,8 @@
             </figure>
         </div>
     </div>
+    <div class="tables">
+        <div class="table-scroll">
     <table>
         <caption>Displacement vectors for the three images I selected, as (dy, dx).</caption>
         <tr>
@@ -429,4 +526,9 @@
         <tr class="diverge"><td>interior.jpg</td><td>(5, 0)</td><td>(11, -1)</td><td>(5, 0)</td><td>(-15, -1)</td><td>NCC correct; L2 pinned at the &plusmn;15 boundary</td></tr>
         <tr><td>statue.jpg</td><td>(2, 3)</td><td>(11, 6)</td><td>(2, 3)</td><td>(11, 6)</td><td></td></tr>
     </table>
+        </div>
+    </div>
+    </section>
+    </main>
 </body>
+</html>
